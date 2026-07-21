@@ -1,0 +1,49 @@
+project:
+  data_dir: "."
+  train_file: "train.jsonl"
+  valid_file: "valid.jsonl"
+  base_model: "gemma3-270m"
+  output_dir: "adapter"
+  seed: 42
+
+training:
+  mask_prompt: true
+  max_seq_length: 1536
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  num_train_epochs: 3
+  learning_rate: 0.0002
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  lr_scheduler_type: "cosine"
+  logging_steps: 5
+  eval_strategy: "no"
+  eval_steps: 20
+  save_steps: 20
+  save_total_limit: 2
+  early_stopping_patience: 0
+  gradient_checkpointing: true
+  bf16: "auto"
+  fp16: "auto"
+  optim: "adamw_torch"
+  report_to: "none"
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+generation:
+  max_new_tokens: 768
+  do_sample: false
+  repetition_penalty: 1.05

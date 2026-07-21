@@ -1,0 +1,6 @@
+torch
+transformers>=4.53
+peft>=0.14
+accelerate>=1.1
+pyyaml
+safetensors
